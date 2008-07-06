@@ -32,4 +32,5 @@ package org.jruby.ext.openssl.impl;
  * @author <a href="mailto:ola.bini@gmail.com">Ola Bini</a>
  */
 public class Digest {
+    PKCS7 contents;
 }// Digest
