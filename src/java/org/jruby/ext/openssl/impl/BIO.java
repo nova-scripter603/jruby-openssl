@@ -32,6 +32,9 @@ package org.jruby.ext.openssl.impl;
  * @author <a href="mailto:ola.bini@gmail.com">Ola Bini</a>
  */
 public class BIO {
+    public static BIO fromString(String input) {
+        return new StringBIO(input);
+    }
     
     /** c: BIO_flush
      *
@@ -45,5 +48,13 @@ public class BIO {
      */
     public void crlfCopy(byte[] in, int flags) {
         // TODO: implement
+    }
+
+    /** c: BIO_gets
+     *
+     */
+    public int gets(byte[] in, int len) {
+        // TODO: implement
+        return -1;
     }
 }// BIO
