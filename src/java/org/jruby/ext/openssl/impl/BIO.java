@@ -33,7 +33,20 @@ package org.jruby.ext.openssl.impl;
  */
 public class BIO {
     public static BIO fromString(String input) {
-        return new StringBIO(input);
+        MemBIO bio = new MemBIO();
+        byte[] buf = null;
+        try {
+            buf = input.getBytes("ISO8859-1");
+        } catch(Exception e) {}
+        bio.write(buf, buf.length);
+        return bio;
+    }
+
+    /** c: BIO_new(BIO_s_mem())
+     *
+     */
+    public static BIO mem() {
+        return new MemBIO();
     }
     
     /** c: BIO_flush
@@ -56,5 +69,20 @@ public class BIO {
     public int gets(byte[] in, int len) {
         // TODO: implement
         return -1;
+    }
+
+    /** c: BIO_write
+     *
+     */
+    public int write(byte[] out, int len) {
+        // TODO: implement
+        return -1;
+    }
+
+    /** c: BIO_set_mem_eof_return
+     *
+     */
+    public void setMemEofReturn(int value) {
+        // TODO: implement
     }
 }// BIO
