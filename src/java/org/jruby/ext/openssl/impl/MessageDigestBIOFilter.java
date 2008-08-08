@@ -39,4 +39,15 @@ public class MessageDigestBIOFilter extends BIOFilter {
     public MessageDigestBIOFilter(MessageDigest md) {
         this.md = md;
     }
+
+    public int getType() {
+        return TYPE_MD;
+    }
+
+    /** c: BIO_get_md_ctx
+     *
+     */
+    public MessageDigest getMessageDigest() {
+        return md;
+    }
 }// MessageDigestBIOFilter
