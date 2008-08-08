@@ -27,6 +27,8 @@
  ***** END LICENSE BLOCK *****/
 package org.jruby.ext.openssl.impl;
 
+import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
+
 /** PKCS7_DIGEST
  *
  * @author <a href="mailto:ola.bini@gmail.com">Ola Bini</a>
@@ -36,6 +38,11 @@ public class Digest {
      * Describe version here.
      */
     private int version;
+
+    /**
+     * Describe md here.
+     */
+    private AlgorithmIdentifier md;
 
     PKCS7 contents;
 
@@ -73,5 +80,23 @@ public class Digest {
      */
     public final void setContents(final PKCS7 newContents) {
         this.contents = newContents;
+    }
+
+    /**
+     * Get the <code>Md</code> value.
+     *
+     * @return an <code>AlgorithmIdentifier</code> value
+     */
+    public final AlgorithmIdentifier getMd() {
+        return md;
+    }
+
+    /**
+     * Set the <code>Md</code> value.
+     *
+     * @param newMd The new Md value.
+     */
+    public final void setMd(final AlgorithmIdentifier newMd) {
+        this.md = newMd;
     }
 }// Digest
