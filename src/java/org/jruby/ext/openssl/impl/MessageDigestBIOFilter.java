@@ -27,6 +27,7 @@
  ***** END LICENSE BLOCK *****/
 package org.jruby.ext.openssl.impl;
 
+import java.io.IOException;
 import java.security.MessageDigest;
 
 /**
@@ -38,6 +39,28 @@ public class MessageDigestBIOFilter extends BIOFilter {
 
     public MessageDigestBIOFilter(MessageDigest md) {
         this.md = md;
+    }
+
+    public int gets(byte[] in, int len) throws IOException {
+        int read = next().gets(in, len);
+        if(read > 0) {
+            md.update(in, 0, read);
+        }
+        return read;
+    }
+
+    public int read(byte[] into, int offset, int len) throws IOException {
+        int read = next().read(into, offset, len);
+        if(read > 0) {
+            md.update(into, offset, read);
+        }
+        return read;
+    }
+
+    public int write(byte[] out, int offset, int len) throws IOException {
+        int written = next().write(out, offset, len);
+        md.update(out, offset, written);
+        return written;
     }
 
     public int getType() {
